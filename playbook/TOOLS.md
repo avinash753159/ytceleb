@@ -523,7 +523,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ## 14. Text to speech (narration)
 
-**Ruling:** Kokoro `am_michael` (SKILL.md section 0).
+**Current default** — [Jordan voice and sound](EDITING_CRAFT.md#voice-and-sound). Use 67% `am_michael` and 33% `am_fenrir` in Kokoro-82M. Older single-voice snippets below are tool examples.
 
 ### thewh1teagle/kokoro-onnx: CORE, and keep it
 - **Checked:** 2,918 stars, MIT, last push 2026-09-01.

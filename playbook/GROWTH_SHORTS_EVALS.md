@@ -1,6 +1,6 @@
 # Celeb Workout: Growth, Shorts and Evals System
 
-Channel: https://www.youtube.com/@CelebWorkout · Format: 15-25 min celebrity workout and diet documentaries · Output: 3 long-form videos a week (AI pipeline plus a human editor)
+Use the [current brief](../FINAL_ASSEMBLY_PROMPT.md) for production decisions. Use these growth ideas as tests after authorization. Refresh time-sensitive platform details before acting.
 Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Google documentation · **[BENCH]** = a published third-party benchmark · **[GUESS]** = my estimate, to be replaced by the channel's own baseline after about 6 weeks.
 
 ---
@@ -9,8 +9,8 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 
 1. **Optimize for satisfied watch time, not clicks.** YouTube ranks using satisfaction surveys, likes and dislikes, and how well a video "interested and satisfied similar viewers". Test & Compare also picks winners by **watch-time share**, not CTR.
 2. **Monetization risk is the biggest threat.** An AI-narrated celebrity compilation is the exact profile of the July-2025 "inauthentic content" rule. Every video must visibly carry original analysis: a sourced claim ledger, original graphics, the editor's structure, and a different arc each time.
-3. **Long-form makes the money; Shorts bring in subscribers.** Make **5-7 Shorts per long-form** (15-21 a week). Give each one a single payoff, a 1-second hook, burned-in captions and a "Related video" link to its parent.
-4. **Mid-rolls:** turn on auto placement plus manual breaks at chapter boundaries. Use 3-5 breaks per 15-25 min video, the first one after the 30%-retention cliff (about 3-4 min) **[GUESS]**.
+3. **Long-form makes the money; Shorts bring in subscribers.** For a commissioned Shorts batch, choose excerpts that stand on their own. Give each one a single payoff, a 1-second hook, burned-in captions and a "Related video" link to its parent.
+4. **Mid-rolls.** On eligible films, test a natural chapter pause. Protect the payoff.
 5. **SEO order:** title, then description (the first 2 lines plus chapters), then an accurate transcript (upload your own SRT from the script), then playlists by celebrity type, then a pinned comment. Tags are low value **[OFFICIAL]**.
 6. **Tracking:** use YouTube Analytics API (OAuth) for retention, revenue and traffic. Use the Reporting API `channel_reach_basic_a1` for impressions and CTR (the only API route to CTR). Use Data API v3 for public counts. "Viewed vs swiped" is **Studio-only**, so paste it in by hand or scrape it.
 7. **Weekly scorecard plus learning loop:** score each video against the channel's rolling median at the same age (lift = video / baseline). Tag every video with its creative variables. Promote a variable to "default" only after 3 or more videos with lift of at least 1.15.
@@ -56,18 +56,13 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 
 ### 2.2 Mid-rolls
 - Mid-rolls are available on monetized videos of **8 minutes or more**. Auto placement is the default and picks "natural breaks". YouTube says auto breaks are "2x less interruptive" than manual ones. Since 2025 you can run **manual and auto together**, and Studio flags "interruptive" manual slots **[OFFICIAL]**. https://support.google.com/youtube/answer/6175006 · https://blog.youtube/creator-and-artist-stories/mid-roll-ads-updates-explained/
-- **Spacing plan for 15-25 min [GUESS, to be tuned with the retention data in §5]:**
-  - No break before the hook payoff and the first chapter end, roughly 3-4 min in, after the steep early drop.
-  - Then one break at each chapter boundary, about every 4-5 min. That gives 3 breaks at 15 min and 4-5 at 25 min.
-  - The script should create the breaks deliberately. End each chapter with a mini-cliffhanger ("…but the diet is where it gets weird"), then cut to a beat of silence or a title card. That is a natural break for both the auto detector and the viewer.
-  - Never break mid-sentence, during a transformation reveal, or within 60 s of the end.
-  - Test it: alternate 3 and 5 breaks on comparable videos and compare RPM against the drop in `audienceWatchRatio` around each break.
+- For a Jordan-length film, start with one candidate break after a complete thought, such as the transition to game-day lifting at 04:41. Compare retention around it and RPM with similar releases. Skip an interruption that weakens the story.
 
 ### 2.3 RPM drivers (fitness, health and celebrity)
 - Published RPM ranges for health and fitness conflict: about **$2-5** (vidIQ), a $1.23 median for "Health & Sport" (AIR, 300 channels, 2026), and $8-15 in some lists **[BENCH, low agreement]**. https://vidiq.com/blog/post/youtube-rpm · https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels
 - **Levers we control:**
   1. **US/UK/CA/AU audience share.** English narration plus US celebrities already helps.
-  2. **Length of 15-25 min plus 3-5 mid-rolls** gives more ad impressions per view.
+  2. **Retention and placement.** Measure actual earnings and watch time before adding further breaks.
   3. **Advertiser-friendly framing.** Steroid, PED, eating-disorder or extreme-cut topics risk limited ads (yellow icon). Frame them as health or science, keep the language clean, and avoid shocking body imagery in the first 30 s.
   4. **Seasonality.** January (resolutions) and Q4 CPMs are higher, so stockpile the strongest videos for late December and early January.
   5. **Diet and supplement topics** pull higher-CPM health advertisers.
@@ -80,8 +75,8 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
   1. **An original thesis per video** (for example "Why Cavill's cut failed the first time"), not just a recap.
   2. **A claim ledger.** Every factual claim links to a source (interview, trainer quote, article). Show citations on screen.
   3. **Original analysis assets:** macro breakdown charts, a weekly split table, cost-of-diet math, a "can a normal person do this" scaled version. These are HyperFrames/Remotion graphics we create.
-  4. **Celebrity footage under 30% of runtime**, short clips (about 5 s or less each), each one being commented on. This is a transformative-use posture and also reduces Content ID claims, which redirect revenue.
-  5. **Rotate the structure.** Use 4 or more arc templates in rotation (chronological, myth-busting, versus-comparison, "I tried it", ranking), so videos are not templated clones.
+  4. **Contextual archive.** Keep distinct, necessary excerpts with rights records and substantive commentary. No duration or percentage guarantees eligibility.
+  5. **Vary the story.** Let the strongest evidence shape each episode.
   6. **Human editor fingerprint.** The editor chooses pacing and the B-roll story and adds at least 1 original segment.
   7. Optional but strong: **a recurring human element** (a coach or host cameo, or a real person trying the workout).
 
@@ -109,7 +104,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 - **Captions:** burned-in, word-level highlight (whisperX timestamps), kept inside the safe zone (avoid the bottom 20% and the right-side UI).
 - **Related video link:** **always** link to the parent long-form (Studio → Shorts → Related video; one link per Short) **[OFFICIAL]**. https://support.google.com/youtube/answer/14075157 Click-through is low (one guide reports as little as 0.05%), so subscribers, not referral views, are the main payoff.
 - **Shorts make the promise; the long-form's first 30 s must deliver that same promise.**
-- **Cadence:** **5-7 Shorts per long-form**, 2-3 a day. Release the first 2 within 24 h of the long-form. Hold the strongest for days 3-5 so they act as a second push.
+- **Optional batch cadence when requested:** 5-7 Shorts per long-form, 2-3 a day. Release the first 2 within 24 h of the long-form. Hold the strongest for days 3-5 so they act as a second push.
 - **No licensed music** (see the revenue split in §2.1).
 
 ### 3.3 Automation: long-form to vertical (verified on GitHub 2026-11-21 via `gh api`)
@@ -216,15 +211,15 @@ Setup: create Reporting API jobs for `channel_reach_basic_a1` on day 1, because 
 |---|---|---|---|
 | 1 | **Hook strength** | LLM judge (3 runs, take the median) scores the first 30 s script on curiosity gap, specificity, payoff promise and "no throat-clearing", each 1-5 | ≥ 16/20; delivery of the title promise by 60 s |
 | 2 | **Fact sourcing** | Claim extractor → every numeric or biographical claim needs a ledger URL; LLM verifies the source supports the claim | 100% sourced; 0 contradictions |
-| 3 | **Originality / inauthentic guard** | Third-party footage seconds / runtime; max single clip; embedding similarity of the script vs the last 20 scripts; arc template ≠ the previous 2 | footage ≤ 30%, clip ≤ 5-8 s, cosine < 0.85 |
-| 4 | **Length** | ffprobe | 15:00-25:00 LF; Shorts ≤ 60 s (≤ 180 hard cap) |
+| 3 | **Original contribution** | Review the question, original analysis, diagrams, source windows and permissions | Distinct story, no repeated windows, usage reviewed |
+| 4 | **Length** | Measure runtime and review pacing | Natural finish, typically 8–10 min for a Jordan-style film. No hard runtime gate |
 | 5 | **Loudness** | `ffmpeg -af ebur128` / loudnorm | −14 LUFS ±1, true peak ≤ −1.5 dBTP **[BENCH, community standard]** https://productionadvice.co.uk/youtube-loudness/ |
-| 6 | **Audio QA** | silence gaps > 1.5 s, TTS mispronunciation of names (ASR round-trip WER on proper nouns) | 0 gaps; proper-noun WER = 0 |
+| 6 | **Audio QA** | Listen and compare speech with captions | Verify names and boundaries, allow deliberate silence |
 | 7 | **Title rubric** | celebrity name in the first 40 characters; ≤ 70 characters; specific number or noun; matches the content; no ALL CAPS; LLM "does the video deliver this?" | all pass |
-| 8 | **Thumbnail rubric** | vision LLM at 168×94 px: face visible, ≤ 3 words, legible, contrast, not duplicating title text; 3 variants exist for Test & Compare | ≥ 4/5 and 3 variants |
+| 8 | **Thumbnail rubric** | Review three truthful variants at phone size | Clear, legible and faithful to the film |
 | 9 | **SEO pack** | description first 150 characters contain celebrity plus topic; ≥ 5 chapters starting 00:00, each ≥ 10 s; SRT uploaded; playlist assigned; pinned comment drafted; ≤ 15 tags | all present |
 | 10 | **Ad suitability** | LLM scan of script and visuals for advertiser-unfriendly terms or imagery (drugs/PEDs framing, profanity, gore) | 0 high-risk in first 30 s; flag for editor review |
-| 11 | **Mid-roll plan** | breaks align with chapter ends, none in the first 3 min or the final 60 s, 3-5 total | pass |
+| 11 | **Mid-roll plan** | If eligible, identify a natural break or skip placement | No quota |
 | 12 | **Disclosure** | any realistic synthetic depiction of a real person? | none, or the disclosure box is ticked |
 | S | **Shorts extras** | payoff visual in frame 0; text in the first 1 s; captions within the safe zone; loop point; Related-video set; no licensed music | all pass |
 
@@ -232,7 +227,7 @@ Setup: create Reporting API jobs for `channel_reach_basic_a1` on day 1, because 
 | Metric | 48h | 7d | 28d | Target basis |
 |---|---|---|---|---|
 | CTR (LF) | ≥ 5% | ≥ 4.5% | ≥ 4% | **[BENCH, weak]** third-party guides: 4-6% typical, > 6% excellent, ~3% fine for a new channel (no official YouTube CTR benchmark exists); then use own baseline |
-| APV (LF, 15-25 min) | ≥ 35% | ≥ 33% | ≥ 30% | **[BENCH]** platform average ~23.7%, educational how-to ~42.1% (https://research.stripo.email/youtube-benchmarks); 30-35% is a **[GUESS]** for doc-length |
+| APV (historical longer films only) | ≥ 35% | ≥ 33% | ≥ 30% | **[BENCH]** platform average ~23.7%, educational how-to ~42.1% (https://research.stripo.email/youtube-benchmarks); 30-35% is a **[GUESS]** for doc-length |
 | 30 s retention (LF) | ≥ 70% | — | — | **[BENCH]** > 65% first-minute retention correlates with +58% AVD (Retention Rabbit via Stripo) |
 | relativeRetentionPerformance | ≥ 0.5 | ≥ 0.5 | — | API: 0.5 = median of similar-length videos |
 | Likes / 1k views | ≥ 30 | ≥ 25 | ≥ 25 | **[GUESS]** |

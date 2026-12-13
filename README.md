@@ -1,27 +1,12 @@
-# ytceleb — Celeb Workout automated video builder
+# ytceleb — Celeb Workout production tools
 
-Turns a celebrity name (or a transcript) into a finished "Train Like ___"
-documentary for the [Celeb Workout](https://www.youtube.com/@CelebWorkout)
-channel: narration → auto-sourced B-roll → content-matched edit → rendered MP4.
+**New episodes and creative recuts** follow [Maybe Next Year, Michael](playbook/EDITING_CRAFT.md), the 9:27 Jordan and Detroit documentary. Start with the [current production brief](FINAL_ASSEMBLY_PROMPT.md) and [playbook](playbook/README.md).
 
-Fork of the original documentary builder, upgraded to be **portable,
-non-interactive, and self-classifying**.
+Open on the training problem, use real voices and relevant archive, investigate a surprising detail and pay it off on screen. Plan around 8–10 minutes when earned. Score the emotion of each scene. Deliver an MP4, upload kit and editable project. Older builds and scripts below are implementation references.
 
-## Final assembly prompt (current workflow, 2026-11-21)
+The legacy runner does not implement the whole documentary workflow automatically. Review its output against the current brief. See the [new episode prompt](GOAL.md).
 
-**[`FINAL_ASSEMBLY_PROMPT.md`](FINAL_ASSEMBLY_PROMPT.md)** is the prompt to paste into Claude Code for the final cut.
-
-1. Build the first cut (editor-kit `SKILL.md` + this repo).
-2. Upload it to YouTube as **unlisted**; in Studio > Copyright, trim out every claimed segment.
-3. Download the edited version and run the prompt on it. It bridges every removed segment so the story still flows.
-
-It also carries the verified tool list (stars checked 2026-11-21), the pronunciation check, the 15-25 min length gate, cut/music/transition rules, Shorts, SEO packaging, the full QC gate, and delivery rules.
-**Owner override:** the music bed replaces the old "NO MUSIC BED" ruling (now updated in `SKILL.md` too).
-
-**Playbook (identical in both repos):** [`playbook/README.md`](playbook/README.md) has the weekly flow (3 films + Shorts), the SEO title/description template, pre- and post-publish evals, and the learning loop. [`playbook/EDITING_CRAFT.md`](playbook/EDITING_CRAFT.md) covers cuts that breathe, music matched to the words, transitions and graphics. [`playbook/TOOLS.md`](playbook/TOOLS.md) says what each tool is good for and when to use it. [`growth/`](growth/) holds the weekly tracker and the history that shows whether we are improving.
-
-
-## What's new in this fork
+## Legacy runner features
 
 | Upgrade | Detail |
 |---|---|
@@ -41,7 +26,7 @@ It also carries the verified tool list (stars checked 2026-11-21), the pronuncia
   - `anthropic_key.txt` or `ANTHROPIC_API_KEY` — Claude-written scripts
   - Pexels key is built in (generic B-roll)
 
-## Quick start
+## Legacy runner examples
 
 ```bash
 # New video, Claude-written script, Titan voice, generic Pexels B-roll
@@ -67,3 +52,13 @@ sheets) → AUTO_TAGS (Gemini) → GENERATE_FINAL_VIDEO (timeline + text + rende
 
 Individual stages (`DOWNLOAD_VIDEOS.py`, `VISION_INDEX.py`, `INDEX_NEW.py`,
 `GENERATE_FINAL_VIDEO.py`) still run standalone; `RUN.py` just orchestrates them.
+
+## Previous instructions for older projects
+
+These links retain the complete earlier text, including technical fixes. The current production brief governs new cuts.
+
+- [FINAL_ASSEMBLY_PROMPT.md](https://github.com/avinash753159/ytceleb/blob/be69395647b298f89812334050192a98a4097f12/FINAL_ASSEMBLY_PROMPT.md)
+- [playbook/EDITING_CRAFT.md](https://github.com/avinash753159/ytceleb/blob/be69395647b298f89812334050192a98a4097f12/playbook/EDITING_CRAFT.md)
+- [playbook/README.md](https://github.com/avinash753159/ytceleb/blob/be69395647b298f89812334050192a98a4097f12/playbook/README.md)
+- [README.md](https://github.com/avinash753159/ytceleb/blob/be69395647b298f89812334050192a98a4097f12/README.md)
+- [GOAL.md](https://github.com/avinash753159/ytceleb/blob/be69395647b298f89812334050192a98a4097f12/GOAL.md)
