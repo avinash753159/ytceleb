@@ -1,10 +1,10 @@
 # ytceleb — Celeb Workout production tools
 
-**New episodes and creative recuts** follow [Maybe Next Year, Michael](playbook/EDITING_CRAFT.md), the 9:27 Jordan and Detroit documentary. Start with the [current production brief](FINAL_ASSEMBLY_PROMPT.md) and [playbook](playbook/README.md).
+**Start here for new episodes and creative recuts.** Follow [The Price Sylvester Stallone Paid to Become Rocky](playbook/EDITING_CRAFT.md), the 23:57 documentary. Read the [production brief](FINAL_ASSEMBLY_PROMPT.md) and [playbook](playbook/README.md).
 
-Open on the training problem, use real voices and relevant archive, investigate a surprising detail and pay it off on screen. Plan around 8–10 minutes when earned. Score the emotion of each scene. Deliver an MP4, upload kit and editable project. Older builds and scripts below are implementation references.
+Plan around 22–27 minutes when the story earns it. Start inside a real training problem, let the people who lived it speak, and bring back an early image with a different meaning. Use ElevenLabs Brian for the narrator, authentic interviews, purposeful picture and sound transitions and an emotional score that knows when to stop. Deliver the MP4, upload kit and editable project. Older projects and scripts below are implementation references.
 
-The legacy runner does not implement the whole documentary workflow automatically. Review its output against the current brief. See the [new episode prompt](GOAL.md).
+The legacy runner’s Titan voice, fallback speech and generic footage belong to older builds. Its commands alone do not produce the Rocky edit. Use the production brief to direct the new cut. See the [new episode prompt](GOAL.md).
 
 ## Legacy runner features
 
@@ -16,7 +16,7 @@ The legacy runner does not implement the whole documentary workflow automaticall
 | **One-command runner** | `RUN.py` drives the whole pipeline non-interactively (for automation / the `/celebvid` skill). |
 | **Reuse existing audio** | `--audio <file|YouTube id>` drops in a narration and skips TTS (used for the Ryan Reynolds trial). |
 
-## Requirements
+## Legacy runner requirements
 
 - Python 3.10+, `ffmpeg`/`ffprobe` on PATH
 - `pip install yt-dlp edge-tts pillow requests google-genai youtube-transcript-api`
@@ -54,6 +54,8 @@ Individual stages (`DOWNLOAD_VIDEOS.py`, `VISION_INDEX.py`, `INDEX_NEW.py`,
 `GENERATE_FINAL_VIDEO.py`) still run standalone; `RUN.py` just orchestrates them.
 
 ## Previous instructions for older projects
+
+The shorter Jordan documentary remains available as an [earlier brief](https://github.com/avinash753159/ytceleb/blob/4feec7c7776ac64f73b1a0480cbfb472d60a0091/FINAL_ASSEMBLY_PROMPT.md) and [cut breakdown](https://github.com/avinash753159/ytceleb/blob/4feec7c7776ac64f73b1a0480cbfb472d60a0091/playbook/EDITING_CRAFT.md).
 
 These links retain the complete earlier text, including technical fixes. The current production brief governs new cuts.
 

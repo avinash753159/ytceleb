@@ -1,48 +1,45 @@
 # Celeb Workout | Documentary production brief
 
-**December 12, 2026 · Current default for new films and creative recuts in both repos.**
+**Default for new films and creative recuts in both repositories — The Price Sylvester Stallone Paid to Become Rocky (23:57).** Plan a **22–27 minute** documentary around a question about training that changes how we see the person. Start with the evidence. Let the subject and witnesses carry real stretches of the story. Bring back an image from the opening when its meaning has changed.
 
-Build the next film like **Maybe Next Year, Michael** (`Jordan_Detroit`, 9:27). Use its method and production quality. Find a fresh question, music and visual motif for each person. A specific current owner brief takes priority. This brief and [Editing craft](playbook/EDITING_CRAFT.md) supersede conflicting older skills, examples, prompts, templates, duration checks and tool defaults. Existing project files remain available for reference.
+A specific current owner brief takes priority. This brief and the [Rocky cut breakdown](playbook/EDITING_CRAFT.md) govern new work wherever an older skill, runner, template, channel note or duration check disagrees. The original study is local. When available, review `Stallone/Final.mp4` alongside `English.srt`, `Sources.csv`, `Music.json`, `Thumbnail.jpg` and `Release.md`. The breakdown stands alone without those files.
 
 ## Start a film
 
-> Make a complete Celeb Workout documentary about **[subject or editor’s choice]**. Check current viewer comments, previous episodes and the strongest available evidence. Show a real training problem immediately. Let us hear the people who lived it. Investigate one question, demonstrate the answer on screen and return to the opening. Deliver the finished film, editable project and upload material. Leave publication to the owner unless separately authorized.
+> Make a complete Celeb Workout documentary about **[person, role or editor’s choice]**. Find one training decision with real consequences. Open on a detail the viewer can see. Cut to a firsthand voice, follow the consequences through several scenes and return to the opening with an answer. Use ElevenLabs narration, genuine interviews, scene-specific music and deliberate picture and sound transitions. Deliver the finished film, upload materials and editable project. Report what you verified and any remaining limitations.
 
-Read both [the editor kit](https://github.com/avinash753159/celebworkout-editor-kit) and [the production repo](https://github.com/avinash753159/ytceleb). Check the current project brief, rights records, source media and owner feedback before changing anything. If local access exists, review `Jordan_Detroit/Michael_Jordan_Final.mp4` alongside `Transcript.txt`, `Sources.csv`, `cues.json` and `Storyboard.jpg` in that folder. The earlier `reference/jordan_v1` is a different cut. The examples below work without private media.
+Read both the [editor kit](https://github.com/avinash753159/celebworkout-editor-kit) and [production repo](https://github.com/avinash753159/ytceleb). Check the current project brief, available media, permissions and owner feedback. Keep unpublished media, scripts, keys, account data and private reports outside public git.
 
-## 1. Pick a question a viewer cares about
+## 1. Find the story before writing the voiceover
 
-- Search the channel’s uploads, recent comments and replies for requests, corrections, shortcuts past long intros and questions about evidence. Look at successful older episodes as well as recent ones. Record coverage, links and gaps. Compare equivalent time windows when Analytics is available. Keep private numbers and viewer details out of public repositories.
-- Write a one-paragraph brief naming the person, era, obstacle, disputed or overlooked detail, evidence that might change the answer and the final image. Prefer a new angle with a real scene over a familiar celebrity with a thin story.
-- For Jordan, Detroit kept beating Chicago. Lifting looked like the obvious solution until the dates showed he had already hired his trainer before another defeat. The deciding games supplied the surprise. He scored **31 in the loss and 29 in the win**. His teammates were part of the answer.
+- Review the channel’s earlier episodes, current comments and replies. Look for a question people keep asking, a factual correction or a point where viewers say they skipped ahead. Record coverage, links and gaps. Compare similar-length uploads at the same age when analytics are available.
+- Write a paragraph naming the person and era, the question, the stakes, the evidence that could change the answer and a final image. Find the opening shot and potential closing shot before committing to the angle.
+- Check for enough distinct events, firsthand accounts and actual training footage to sustain long form. If the material is thin, widen the research or choose a stronger angle. Let the evidence determine the final runtime. Cut repetition even if that makes the film shorter than planned.
 
-## 2. Build a paper edit from proof
+## 2. Build a paper edit from original sources
 
-- Find the original interview, contemporary coverage and primary records where possible. Save source URLs, speakers, dates, in/out points, claim IDs and permission status. Transcribe selected audio and inspect the picture at each cut. Verify names, dates, counts, pronouns and actual exercises. Distinguish recollection, measured fact and interpretation.
-- Give the viewer a concrete observation to try. Jordan’s trainer counted steps and landings. The film lets viewers follow the shoes on one possession. An actor’s film might compare the same movement at rehearsal and on set, explaining what changed and why.
-- Never reverse-engineer a full routine, diet, health claim or set count from a brief shot. State what the evidence can support. Keep an anecdote in context. Preserve complete thoughts and use verified speaker footage for direct testimony.
-- Deliver original analysis throughout. Avoid repeated footage windows, manufactured quotations, fabricated documents, generic body doubles and identity errors. Reuse a source only for a distinct necessary excerpt. No clip length, source count or percentage guarantees rights or monetization.
+Save dates, speakers, original links, exact in/out points, verified words, claim IDs, rights status and credit requirements. Watch the picture and listen beyond both ends of every quote. Label the source of a recollection. Keep conflicting accounts visible. In Rocky, Stallone linked a hospital stay to a hit while Lundgren also wondered about exhaustion. The film leaves that uncertainty intact.
 
-## 3. Cut for the question
+For each scene, record the question, visible evidence, interview excerpt, original observation, change in emotion and handoff to the next scene. Check who is moving, the exercise, the era and whether the camera shows a rehearsal, performance or actual workout. Identify illustrative footage when a viewer might mistake it for the event. Never infer a complete program, diet, measurement or medical cause from one shot. Keep extreme routines in context.
 
-Plan around **8–10 minutes** when the story supports it. The benchmark runs 9:27. Go shorter or longer when the evidence warrants it. No 15-minute floor, chapter quota or ad-driven padding.
+## 3. Cut around a changing question
 
-1. Start on action. Direct attention to something visible. Aim to hear the subject or a firsthand witness in the first ten seconds when available. Show the training problem and real work in the first 30 seconds. Skip bios, generic hype, opening CTAs and logo sequences.
-2. Establish the intuitive explanation, then show the detail it cannot explain. Let chapters follow changes in the argument. Cut a section if removing it changes nothing.
-3. Alternate real testimony with concise, conversational narration that investigates, calculates or connects. Do not echo the last quote. Time visuals to each claim, including the moment an answer becomes visible.
-4. Resolve the question with evidence. Return to a specific object, sound or line planted early. Give the ending space before one short invitation and a clean area for a related video.
+1. **First minute.** Begin inside a moment. Give the viewer a specific detail to watch. Aim for a firsthand voice in roughly 10–15 seconds and a clear problem within 30 seconds. Plant the later payoff before the title. Skip the logo intro, biography and opening sales pitch.
+2. **Middle.** Build chapters around reversals. Let an interview raise a question, then use training footage, a document or a second witness to test it. Narration should add an observation, explain a choice or connect two eras. Cut sentences that repeat what we just heard. Give the viewer a movement or decision they can evaluate for themselves.
+3. **Ending.** Return to the planted image, gesture or sound. Show what changed. Let a witness or the image have the last word when possible. Leave a clean end-screen area. Put the audience question in the description or pinned comment if speaking it would spoil the ending.
 
-## 4. Build and inspect
+Use fresh footage windows except for a documented callback that changes the interpretation. Avoid stock substitutes, invented quotes, synthetic celebrity performances and disconnected montages. Record the purpose of every reuse. No edit length or source ratio guarantees clearance or revenue.
 
-Use the [Jordan craft reference](playbook/EDITING_CRAFT.md) for narration settings, sound, graphics, timeline examples and review. Choose tools from [the tool guide](playbook/TOOLS.md) by function. Check current GitHub documentation and examples when choosing or changing tools. Use one frame-accurate timeline for picture, stems, captions and editable delivery.
+## 4. Make and review the film
 
-Render the opening through the first chapter and one demanding graphic before the full export. Inspect at phone size and listen on headphones and a phone speaker. Fix weak or confusing beats before continuing. Keep versioned outputs.
+Follow the [Rocky edit examples](playbook/EDITING_CRAFT.md) for the Brian voice settings, interview balance, J-cuts and L-cuts, emotional score, chapter typography and final checks. Use the [tool guide](playbook/TOOLS.md) as a reference. Check current upstream documentation when changing tools. Estimate narration credits and disk space before production. Render and review the first minute, one demanding transition and one quiet passage before committing to the whole cut.
 
-## 5. Delivery and release
+Drive picture, four audio stems, captions and chapter times from a common frame timeline. Inspect the actual encoded master. Run [both review passes](playbook/EDITING_CRAFT.md#two-review-passes) again after repairs. Report the checks actually completed.
 
-- Deliver a **finished 1920×1080, 30 fps progressive H.264 MP4**, yuv420p BT.709, 48 kHz stereo AAC around 320 kb/s. Aim near −14.5 LUFS integrated with true peak at or below −1.5 dBTP. Check the encoded file.
-- Supply an upload kit with accurate English SRT, transcript, story-led title, three distinct truthful thumbnail options, description with timed chapters and all required credits, primary sources, pinned question and end-screen placement. Use real images with documented usage status. Make Shorts when requested or included in the production brief.
-- Include a portable Premiere XML package with relative paths, conformed media, matching mastered audio, separate narration, interview, score and effects stems, graphic sources, font licenses, source windows, claim ledger, cue sheet and QC report. List any baked-in elements and actual import tests.
-- Deliver locally by default. Upload, publish, change sharing settings or edit a live channel only with authorization for that action. For an authorized Studio review, log each claim, replace or remove affected material in the edit, repair transitions and repeat QC. Studio checks do not establish permission.
-- Distinguish a completed render from a cleared release. Document missing listening, rights, playback, analytics or import checks. A person must watch and listen to the complete master before publication.
-- After an authorized release, measure early retention, watch time, end-screen clicks and revenue at comparable ages. Test one variable at a time. Feed a specific lesson into the next brief. See [the playbook](playbook/README.md).
+## 5. Deliver and learn
+
+- Supply a **1920×1080, 30 fps progressive H.264 MP4** in BT.709 yuv420p with 48 kHz stereo AAC around 320 kb/s. Aim near −14.5 LUFS integrated with true peak at or below −1.5 dBTP. Verify the encoded audio.
+- Include an accurate English SRT, transcript, story-led title, one finished 1280×720 thumbnail, timed description, source links, music credits, applicable disclosures, a pinned question and end-screen placement. Make alternate covers or Shorts when commissioned.
+- Deliver a portable Premiere XML, media with relative paths, separate narration, interview, music and effects stems, graphic sources, font licenses, source windows, claim ledger, cue sheet and QC report. Specify which layers are baked in and whether the XML was imported or only checked structurally.
+- Deliver locally by default. Obtain authorization for each external action. An earlier video’s upload and email instructions apply only to that video. For an authorized unlisted review, verify the intended channel, processing and unlisted status before sharing the link with the authorized recipient. Record claims and repair affected edits. Distinguish a finished master from a cleared public release.
+- Before public release, require a full human watch and listen and resolve outstanding rights questions. After an authorized release, review retention at the first voice, chapter turns and payoff, plus watch time, end-screen clicks and revenue against comparable uploads. Feed a specific lesson into the [next brief](playbook/README.md).

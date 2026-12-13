@@ -1,9 +1,15 @@
-# Thumbnails (run after every upload)
+# Documentary thumbnails
+
+Use [the current brief](../../FINAL_ASSEMBLY_PROMPT.md) and [Rocky playbook](../../playbook/README.md#3-upload-kit). Deliver one finished 1280×720 cover. Start with a genuine expression and a second detail that explains the stakes. Rocky paired a black-and-white face and a glove silhouette with “AT WHAT COST?” in cream against red. Preserve sources and rights records. Check the result at 168×94 alongside the title. Change the composition and wording to suit the actual story.
+
+## Legacy thumbnail utility
+
+The commands and prop checks below describe the earlier automated tool. They apply only to that design workflow. Documentary covers have no required product, food, name tag or before-and-after layout. Preview locally. Any live thumbnail change needs separate authorization.
 
 Real celebrity photos only. Never AI-generated images. Modelled on the most-viewed celebrity fitness thumbnails on YouTube
 (Men's Health "Train Like" / "Eat Like", 10M+ views): one big real photo, 2 words, star's face large.
 
-## Best: before / after (use for every transformation video)
+## Legacy before and after layout
 Get two REAL photos of the star: one before the transformation, one after (press photos, film stills, social posts).
 ```
 python growth/thumbnail/thumbnail.py auto --video-id <ID> --before before.jpg --after after.jpg --token token_youtube_celebworkout.pickle
@@ -19,13 +25,13 @@ python growth/thumbnail/thumbnail.py auto --video-id <ID> --video final.mp4 --to
 Alternates per video between:
 - TRAIN LIKE: full-frame real photo, huge white italic TRAIN LIKE, small red name tag.
 - EAT LIKE: full-frame real photo, big real meal + water / BLACK WATER bottle in front (props/), EAT LIKE + red name tag.
-A shirtless or training shot beats an interview shot every time; pass --photo when you have one.
+Choose the image that best conveys the conflict. Test performance before drawing conclusions.
 
 ## Evals (run automatically; upload is blocked if any fail)
 - 1280x720, under 2 MB
 - a REAL name in the red tag (not "CELEB", "MALE CELEBRITY", "A MARVEL HERO")
 - a face is detected, fully inside the frame (not cut off at the top) and big enough
-- every thumbnail shows a real meal + water / BLACK WATER bottle (labels never mirrored)
+- the legacy prop check expects a real meal and water or BLACK WATER bottle with readable labels
 Then LOOK at it before it goes live: right person? no stray old text? no floating arm or extra small figures?
 If anything is off, use a different real photo (--photo / --before --after). `--force` exists but should not be used.
 

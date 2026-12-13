@@ -1,9 +1,21 @@
-# Celeb Workout Pipeline: Tool Guide
+# Celeb Workout | Tool guide
+
+**For new documentaries** follow the [Rocky production brief](../FINAL_ASSEMBLY_PROMPT.md) and [voice and sound settings](EDITING_CRAFT.md#voice-and-sound). Choose tools by the task. The earlier code inventory and package rankings below are historical. Check upstream documentation, availability, costs and licenses for the current job.
+
+| Job | Starting point for a Rocky-style film |
+|---|---|
+| Research and selects | Authorized originals, timecoded interview transcripts, contact sheets and a source ledger. Inspect the exact picture and sound. |
+| Narration | ElevenLabs stock Brian, one take per thought. Keep real voices distinct. Cache alignments locally for timing and captions. |
+| Picture | A single frame timeline, FFmpeg for conform and compositing, typography over footage. Use a specialist graphics tool only when the idea needs it. |
+| Sound | Separate narration, interviews, licensed score and effects. Mark cue in/out, emotional purpose, ducking and silence. Check the encoded MP4. |
+| Delivery | English SRT, release materials, editable Premiere XML and four stems. Check source paths and run a full decode, black-frame and freeze scan, loudness measurement and listening review. |
+
+## Earlier pipeline inventory
 
 Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/<owner>/<repo>`. Every repo listed here was confirmed to exist. If a name could not be found, it says so. "Last push" is the API's `pushed_at` value in UTC, so some show 2026-11-22.
 
 **Status key**
-- **CORE**: use on every film.
+- **CORE** indicates a central tool in the earlier workflow.
 - **ADD NOW**: not in the pipeline today, and adding it would clearly improve quality.
 - **OPTIONAL**: use only when the situation calls for it.
 - **NOT RECOMMENDED**: wrong for this pipeline. The reason is given.
@@ -11,13 +23,13 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 **What the pipeline needs**
 - Runs headless on Windows from Claude Code.
 - Real footage and real photos only.
-- Kokoro voice.
+- ElevenLabs Brian narration with genuine interview audio.
 - Verified bites.
 - Licensed or claim-safe audio.
 
 ---
 
-## 0. What is actually used today (evidence from the code)
+## 0. Earlier code inventory
 
 ### Used in the current playbook (celebworkout-editor-kit `reference/`)
 
@@ -26,10 +38,10 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 | yt-dlp | `jordan_v1/fetch_talk.py` (`ytsearch`, `--no-continue`, `player_client`), `aniston_v2/fetch*.py` |
 | faster-whisper | 7 imports, including `src_transcribe.py` and `transcript.py`. VAD is on, which uses Silero VAD through faster-whisper. |
 | kokoro-onnx | `jordan_v1/voice.py`. This is the only `kokoro_onnx` import. |
-| Chatterbox Turbo/Nano | `jordan_v1_hyperframes/build_audio.py`, which uses `ChatterboxTurboTTS`. This is an experiment, and it breaks the Kokoro ruling. |
-| ElevenLabs | Still coded in `aniston_v2/tts*.py`, `jordan_v1/tts6.py`, `voice.py`. These are dead paths. The ruling says Kokoro only. |
+| Chatterbox Turbo/Nano | Earlier experiment in `jordan_v1_hyperframes/build_audio.py`. |
+| ElevenLabs | Use stock Brian and the [Rocky audition settings](EDITING_CRAFT.md#voice-and-sound). Older scripts may select other voices or fallbacks. Verify the rendered take. |
 | edge-tts | `jordan_v1/voice.py`. Rejected by the owner. |
-| HyperFrames | `jordan_v1_hyperframes/hyperframes.json`, `index.html`, `compositions/`. SKILL.md section 9 calls it the card engine. `hf/cards/gen_cards.py` is referenced but is not in the repo. |
+| HyperFrames | Optional graphics examples in `jordan_v1_hyperframes/`. |
 | FFmpeg | Everywhere. Filters in use: `loudnorm` (26 calls), `afade` (31), `zoompan` (15), `highpass` (9), `vidstabdetect`/`vidstabtransform` (stabilise.py), `acrossfade` (3). There is no `xfade`, so no picture transitions exist today. |
 | OpenCV YuNet + SFace | `jordan_v1/ident.py` (`face_detection_yunet_2023mar.onnx`, `face_recognition_sface_2021dec.onnx`), `recognise.py` |
 | CLIP (HF transformers `openai/clip-vit-base-patch32`) | `semantic.py` |
@@ -38,9 +50,9 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 | PIL | Thumbnails (`thumb*.py`), cards, and photo frames |
 | pydub, torchaudio | `build_audio.py` |
 | fal.ai (any-llm shim), Gemini | `fal_openai_shim.py` and `semantic.py`. These are paid APIs, not open source. |
-| Music | `mood.py` is a hand-made word lookup (its docstring says "not sentiment analysis"). `bed.py` and `music.py` mix the bed. `score.py` makes synthetic music. Mixing is OFF under the "NO MUSIC BED" ruling, which FINAL_ASSEMBLY_PROMPT now overrides. |
+| Music | Older tools include `mood.py`, `bed.py` and `music.py`. Build a cue sheet against the actual picture and edit the mood changes by ear. |
 | Cut detection | `aniston_v2/cuts.py` uses FFmpeg scene scoring. It does not use PySceneDetect. |
-| Shorts | `docs/channel/SHORTS_PIPELINE.md` says this is **MoneyPrinterTurbo** with ElevenLabs "Brian" and Pexels stock footage. That breaks both the Kokoro rule and the real-footage rule. |
+| Shorts | Start from the finished edit when requested. Preserve real footage, testimony and context. |
 
 ### Used in the older automated pipeline (ytceleb)
 
@@ -58,7 +70,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 | edge-tts | `GENERATE_FINAL_VIDEO.py` |
 | sidechaincompress ducking | One use, in `pipeline/v6_assemble.py` |
 
-### Listed in FINAL_ASSEMBLY_PROMPT.md but not used in any code today
+### Other tools in earlier briefs
 
 - whisperX
 - autoclip
@@ -100,7 +112,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### jdepoix/youtube-transcript-api: OPTIONAL
 - **Checked:** 8,645 stars, MIT.
 - **Good for:** fast pre-screening of a candidate interview's captions before downloading it.
-- **Don't use it for:** bite timing. SKILL.md: auto-captions roll, so they only locate a bite.
+- Use auto-captions only to locate the source passage. Check the boundaries by ear.
 
 ---
 
@@ -119,12 +131,12 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### m-bain/whisperX: ADD NOW (alignment step only)
 - **Checked:** 25,576 stars, last push 2026-11-21, BSD-2-Clause.
 - **Good for:** wav2vec2 forced alignment, which gives tighter word edges than Whisper's own timestamps. Also has optional pyannote diarization.
-- **Use it when:** you set bite in and out points, and when you build word-synced captions. FINAL_ASSEMBLY_PROMPT requires WhisperX timings, but no code uses it yet.
+- Consider forced alignment for word timings. Review both ends of a quote with surrounding audio.
 - **Don't use it for:** bulk transcription of 16+ hours. faster-whisper is enough for that.
 
 ### MahmoudAshraf97/ctc-forced-aligner: OPTIONAL
 - **Checked:** 577 stars, BSD-2-Clause.
-- **Good for:** aligning *known* text to audio. Example: script to Kokoro output, for captions with no ASR errors.
+- Align known text to a recording, then check the result against what was actually said.
 - **Use it when:** whisperX dependencies fight with torch on Windows.
 
 ### ggml-org/whisper.cpp: OPTIONAL
@@ -159,7 +171,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### pyannote/pyannote-audio: ADD NOW
 - **Checked:** 10,825 stars, last push 2026-11-19, MIT.
 - **Good for:** "who spoke when." The `community-1` pipeline is open. You must accept its Hugging Face conditions and use an HF token.
-- **Use it when:** you run bite verification (`cut_bites.py`). SKILL.md warns that a transcript line can "belong to a different speaker in the room." Diarization turns that from an eyeball check into a gate: the bite's speaker must match the subject's or trainer's voice cluster.
+- Use speaker labels to flag changes, then confirm the person by eye and ear.
 - **Don't use it for:** identity. It labels clusters, not names. Pair it with SFace face ID on the same window.
 
 ---
@@ -185,7 +197,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### Breakthrough/PySceneDetect: CORE
 - **Checked:** 5,613 stars, last push 2026-11-22, BSD-3-Clause.
 - **Good for:** cut lists on sources and on the Studio-edited input. Its `AdaptiveDetector` handles camera motion better than a fixed threshold.
-- **Use it when:** you run FINAL_ASSEMBLY step 2, or check "a clip window contains a cut" (the shot-332 bug in `cuts.py`). Put both repos on this one tool.
+- Check for an unintended internal edit within a selected source window.
 - **Don't use it for:** soft dissolves on archive footage. Use TransNetV2 for that.
 - **Install:**
   ```
@@ -268,7 +280,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ## 7. Highlight detection and Shorts generation
 
-> **Verdict:** the long-form pipeline already mines bites with `bites.py` and proves them. Shorts should be **cut from the finished long-form edit decision list.** Use Claude to score moments, then apply the reframe, captions, and Kokoro voice. Do not use a second stock-footage pipeline.
+> For a commissioned Short, start with the long-form edit list. Preserve the real voice, reframe the moment and check caption accuracy.
 
 ### AgriciDaniel/claude-shorts: ADD NOW (as the pattern, or fork it)
 - **Checked:** 464 stars, last push 2026-07-11, MIT.
@@ -306,7 +318,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ### harry0703/MoneyPrinterTurbo: NOT RECOMMENDED for celebrity Shorts
 - **Checked:** 145,000 stars, MIT. This is the current Shorts pipeline.
-- **Why not:** it generates from stock footage. Our setup also uses the ElevenLabs Brian voice, which breaks the Kokoro ruling and the real-footage rule.
+- Generic stock substitutions lose the evidence behind a documentary scene. Keep the original image and interview.
 - **What to do:** replace it with claude-shorts-style cutting of the long-form.
 
 ---
@@ -361,10 +373,10 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ## 10. Motion graphics and cards
 
-### heygen-com/hyperframes: CORE
+### heygen-com/hyperframes (optional)
 - **Checked:** 87,897 stars, last push 2026-11-22, Apache-2.0, created 2026-03-10.
 - **Good for:** HTML/GSAP to MP4 with headless Chrome. Covers glass cards, chapter cards, lower-thirds, and the transformation card. It has a registry of **transition blocks** (3d, blur, cover, dissolve, distortion, grid, light, push, and shader-dissolve) and agent skills, which are already installed locally as `/hyperframes*`.
-- **Use it when:** you make any graphic. This is the house standard.
+- Choose it for a sequence that needs custom timing or a clear explanatory graphic. Keep chapter titles simple.
 - **Don't use it for:** cutting the base footage. FFmpeg does that.
 - **Install:** Node 22, then `npx hyperframes render -c compositions/<id>.html`
 
@@ -394,13 +406,13 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ## 11. Transitions
 
-### FFmpeg `xfade` / `acrossfade`: CORE
+### FFmpeg `xfade` and `acrossfade` (optional)
 - **Good for:** about 50 built-in transitions such as fade, smoothleft, circleopen, and dissolve. Runs headless and is frame-exact.
-- **Use it when:** you join two pieces of real footage at chapter shifts. The house look should be restrained: fade, dissolve, or a short whip.
+- Start with clean cuts, movement matches and J-cuts or L-cuts. Use a fade or dissolve when the story needs a passage of time.
 - **Note:** the code uses `acrossfade` today but never `xfade`.
 
-### HyperFrames transition blocks: ADD NOW
-- **Good for:** premium designed transitions (light leak, blur push, 3D) at chapter cards.
+### HyperFrames transition blocks (optional)
+- Use sparingly when a designed transition helps the viewer follow the change.
 
 ### gl-transitions/gl-transitions: NOT RECOMMENDED on Windows
 - **Checked:** 2,265 stars.
@@ -415,7 +427,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ## 12. Music: mood matching, beats, ducking, stems
 
 ### Music source (not GitHub)
-- **Library:** YouTube Audio Library, Pixabay Music, FreePD, CC0, or CC-BY, per FINAL_ASSEMBLY section 4.
+- Confirm the license, attribution, modification terms and intended use for each selected recording. Check embedded music separately.
 - **Logging:** log every track in CREDITS.txt.
 
 ### Mood of the script: keep `mood.py`, add an LLM pass. CORE (exists)
@@ -486,7 +498,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### ace-step/ACE-Step-1.5: OPTIONAL, owner decision
 - **Checked:** 15,060 stars, MIT.
 - **Good for:** local music generation, a claim-proof bed in the spirit of `score.py`.
-- **Why it needs the owner:** FINAL_ASSEMBLY section 4 allows only library-licensed tracks. Generated music needs the owner's OK.
+- Verify authorization and rights for any music source before use.
 
 ### facebookresearch/audiocraft (MusicGen): NOT RECOMMENDED
 - **Checked:** 23,942 stars.
@@ -523,9 +535,9 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ## 14. Text to speech (narration)
 
-**Current default** — [Jordan voice and sound](EDITING_CRAFT.md#voice-and-sound). Use 67% `am_michael` and 33% `am_fenrir` in Kokoro-82M. Older single-voice snippets below are tool examples.
+**Current default** — [ElevenLabs Brian plus authentic interviews](EDITING_CRAFT.md#voice-and-sound). Use authorized credits and a private key. The local options below are alternatives for a brief that calls for them.
 
-### thewh1teagle/kokoro-onnx: CORE, and keep it
+### thewh1teagle/kokoro-onnx (optional local alternative)
 - **Checked:** 2,918 stars, MIT, last push 2026-09-01.
 - **Good for:** CPU, no key, deterministic output, 158 wpm, a channel match.
 - **Pronunciation control:** this fixes the "live" read as "lyve" problem. The repo ships `examples/with_phonemes.py` and recommends **misaki G2P**. Pass phonemes for homographs and names instead of respelling. Keep the Whisper diff gate after TTS.
@@ -538,7 +550,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 ### hexgrad/kokoro: OPTIONAL
 - **Checked:** 10,292 stars, Apache-2.0, last push 2025-08-06.
 - **Good for:** the upstream PyTorch package. It supports inline `[word](/phonemes/)` markup.
-- **Note:** SKILL.md says it needs spacy. Use it only if onnx phonemes fall short.
+- Review dependencies before choosing this alternative.
 
 ### remsky/Kokoro-FastAPI: OPTIONAL
 - **Checked:** 5,715 stars, Apache-2.0.
@@ -546,11 +558,11 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ### Comparison of newer open TTS
 
-None of these replaces Kokoro for this channel.
+The following alternatives were evaluated for older projects.
 
 | Repo | Stars, last push, license | Strength | Why it is not the default |
 |---|---|---|---|
-| resemble-ai/chatterbox | 28,025, 2026-11-04, MIT | Expressive, voice cloning, Multilingual V3 | The README now says it is kept **as an archive, with no support or updates**. Used in `build_audio.py`, which breaks the ruling. **NOT RECOMMENDED** |
+| resemble-ai/chatterbox | Earlier experiment | Voice synthesis | Keep celebrity voices in genuine interview recordings. |
 | SWivid/F5-TTS | 15,634, 2026-11-03, MIT code | Strong zero-shot cloning | Needs a GPU. Check the HF model-weight license before commercial use. Cloning a real person's voice is off-limits anyway. OPTIONAL |
 | canopyai/Orpheus-TTS | 6,412, 2025-12-05, Apache-2.0 | Emotive LLM-based TTS | 3B and GPU-first, with a llama.cpp CPU path. Stale. NOT RECOMMENDED |
 | nari-labs/dia | 19,417, 2025-11-19, Apache-2.0 | Two-speaker dialogue | README: "tested on only GPUs." Stale. NOT RECOMMENDED |
@@ -568,7 +580,7 @@ None of these replaces Kokoro for this channel.
 
 ## 15. Upscaling and restoration
 
-**Rule:** FINAL_ASSEMBLY section 5 bans sources under 640 px and bans upscaling tiny clips. These tools are for modest fixes only.
+Preserve real detail and aspect ratio. A unique SD interview can be essential. Use a matte or another source if enlargement harms the picture.
 
 ### xinntao/Real-ESRGAN: OPTIONAL
 - **Checked:** 37,602 stars, BSD-3-Clause, last push 2024-08-06.
@@ -604,7 +616,7 @@ None of these replaces Kokoro for this channel.
 
 ### KlingAIResearch/LivePortrait: NOT RECOMMENDED
 - **Checked:** 19,544 stars, license NOASSERTION.
-- **Why not:** animating a real person's photo is fabricated motion of a real person. FINAL_ASSEMBLY allows it "labelled," but that conflicts with the no-AI-images ruling. Drop it.
+- Do not animate a real person’s photo to stand in for documentary evidence.
 
 ---
 
@@ -712,19 +724,19 @@ None of these fits a headless Windows agent pipeline.
 
 ---
 
-## Gaps: tools we should add now, ranked by impact on video quality
+## Historical tool proposals and implementation notes
 
-1. **A proper music bed chain.** The owner overrode "no music," and nothing mixes a bed today.
+1. **Music mix.** Map the mood by scene and leave intentional gaps. The following are possible tools.
    - CLAP: track-to-mood matching.
    - Silero: speech map.
    - FFmpeg `sidechaincompress`: ducking, with 120 Hz high-pass and `normalize=0`.
    - ffmpeg-normalize: two-pass loudness.
-2. **python-audio-separator.** Strips foreign music out of interview bites, so the bed sits cleanly and claims inside bites go down.
-3. **Kokoro phoneme input (`with_phonemes.py` plus misaki).** A real fix for homographs and names, instead of respelling. Keep the Whisper diff gate.
-4. **pyannote diarization in the bite gate.** Stops wrong-speaker bites, an error class named in SKILL.md.
-5. **whisperX alignment.** Word-exact bite edges and captions. FINAL_ASSEMBLY requires it, but nothing uses it.
-6. **Premium transitions.** HyperFrames transition blocks at chapter cards, plus FFmpeg `xfade` between footage. There are no picture transitions today.
-7. **Shorts rebuilt from the long-form.** Use the claude-shorts pattern, our own YuNet reframe, the HyperFrames captions-overlay, and Kokoro. Retire MoneyPrinterTurbo with ElevenLabs and Pexels.
+2. **Audio separation.** Test noisy archive cautiously. Check for damaged speech and verify music rights independently.
+3. **Pronunciation.** Keep an approved name list and review actual takes, especially names and homographs.
+4. **Diarization.** Flag possible speaker changes for review.
+5. **WhisperX alignment.** Consider for word timing. Verify quote boundaries by ear.
+6. **Transitions.** Practice the motivated sound and picture cuts in [Editing craft](EDITING_CRAFT.md#picture-and-transitions).
+7. **Optional Shorts.** Select a complete moment from the long-form edit and adapt framing and captions.
 8. **DeepFilterNet** on noisy bites.
 9. **google-api-python-client** for unlisted upload, the SRT caption track, metadata, and the on-demand weekly Analytics report.
 10. **beat_this.** Downbeat-snapped cuts in training montages and chapter hits.
@@ -741,8 +753,8 @@ None of these fits a headless Windows agent pipeline.
   - openmotion, openfilm, and raea, which are generative.
   - FunClip, which is Mandarin ASR.
 - **Retire these code paths:**
-  - Chatterbox (archived upstream, and it breaks the ruling).
-  - edge-tts and ElevenLabs in `tts*.py` and `voice.py`.
+  - Earlier voice-cloning experiments.
+  - Older speech wrappers that silently substitute a different voice.
   - The archived `realesrgan_ncnn_py` binding.
   - MoneyPrinterTurbo for celebrity Shorts.
 - **Unify:** use PySceneDetect for cut checks in both repos, and one CLIP implementation.

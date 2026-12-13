@@ -1,8 +1,10 @@
 # Celeb Workout | Production playbook
 
-The editor kit and ytceleb share this workflow. Start with the [production brief](../FINAL_ASSEMBLY_PROMPT.md) and [Jordan film breakdown](EDITING_CRAFT.md). Keep their copies identical in both repositories.
+The editor kit and ytceleb share this workflow. Start with the [production brief](../FINAL_ASSEMBLY_PROMPT.md) and [Rocky film breakdown](EDITING_CRAFT.md). Keep their copies identical in both repositories.
 
 ## 1. From idea to delivery
+
+**The Price Sylvester Stallone Paid to Become Rocky** runs 23:57. Plan 22–27 minutes when earned. Build the sequence around verified interview moments, then add ElevenLabs Brian where the viewer needs an explanation. Review the first voice, the first training detail and the final visual callback together.
 
 | Stage | Decision | Evidence to keep |
 |---|---|---|
@@ -22,9 +24,9 @@ Treat the November channel snapshot as historical. Recheck current demand, recen
 
 ## 3. Upload kit
 
-- Lead with the conflict and the name. Jordan’s suggested title was “How Detroit Changed Michael Jordan’s Training.” Test a single variable against a comparable alternative.
+- Lead with the conflict and the name. Rocky used “The Price Sylvester Stallone Paid to Become Rocky.” Test a single variable against a comparable alternative.
 - Give the first two description lines a specific question and the evidence viewers will see. Include accurate chapters from 00:00, primary sources, music credits, disclosure where applicable and a question connected to a scene.
-- Check all three honest covers at 168×94. Use an actual face, meaningful object or documented moment. Before/after imagery requires evidence for both images. The Jordan cover paired the actual fan sign with his reaction from a separate shot. Measure results before drawing performance conclusions.
+- Deliver one finished cover and check it at 168×94. Add variants for a requested test. Use an actual face, meaningful object or documented moment. Before/after imagery requires evidence for both images. Rocky paired a monochrome close-up with a raised-glove silhouette and “AT WHAT COST?” on red. Pick a new visual question for each episode. Measure results before drawing performance conclusions.
 - Provide an English SRT and one related episode for the end screen. Review [growth guidance](GROWTH_SHORTS_EVALS.md) for eligible ad opportunities and optional Shorts. Never pad a film for a break.
 
 ## 4. Evals
@@ -53,7 +55,7 @@ Use the [two review passes](EDITING_CRAFT.md#two-review-passes). Block publicati
 2. Fill `growth/video_tags.csv` for every new video: `id,title_formula,hook,thumb_style,celebrity_type,length_bucket`.
 3. The report scores every new video against the baseline and every tag value against the others.
    A tag value with 3+ videos at median score >= 1.15 becomes the default. Keep 20% of slots for new ideas.
-4. Open the retention graph of each new film, find the 3 steepest drops, write what was on screen in `growth/LESSONS.md`.
+4. Inspect retention at the first interview, title, chapter changes, quiet passages and final callback. Record the three largest drops and what the viewer saw and heard in private review notes.
 5. Feed `LESSONS.md` and the winning tags into next week's briefs and the script prompt.
 6. Keep raw reports and private analytics local. Share only approved, non-sensitive lessons.
 

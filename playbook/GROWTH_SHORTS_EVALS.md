@@ -1,4 +1,6 @@
-# Celeb Workout: Growth, Shorts and Evals System
+# Celeb Workout | Growth, Shorts and evaluation
+
+For new long-form episodes, use the [Rocky brief](../FINAL_ASSEMBLY_PROMPT.md). Compare similar runtimes and release ages. Treat dated research and experiment ideas below as context. Verify current platform requirements before release.
 
 Use the [current brief](../FINAL_ASSEMBLY_PROMPT.md) for production decisions. Use these growth ideas as tests after authorization. Refresh time-sensitive platform details before acting.
 Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Google documentation · **[BENCH]** = a published third-party benchmark · **[GUESS]** = my estimate, to be replaced by the channel's own baseline after about 6 weeks.
@@ -8,13 +10,13 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 ## 0. TL;DR (the system in 10 lines)
 
 1. **Optimize for satisfied watch time, not clicks.** YouTube ranks using satisfaction surveys, likes and dislikes, and how well a video "interested and satisfied similar viewers". Test & Compare also picks winners by **watch-time share**, not CTR.
-2. **Monetization risk is the biggest threat.** An AI-narrated celebrity compilation is the exact profile of the July-2025 "inauthentic content" rule. Every video must visibly carry original analysis: a sourced claim ledger, original graphics, the editor's structure, and a different arc each time.
+2. **Originality.** Build the argument around a verified scene and a question the viewer can test on screen. New commentary should add evidence or interpretation throughout the film.
 3. **Long-form makes the money; Shorts bring in subscribers.** For a commissioned Shorts batch, choose excerpts that stand on their own. Give each one a single payoff, a 1-second hook, burned-in captions and a "Related video" link to its parent.
 4. **Mid-rolls.** On eligible films, test a natural chapter pause. Protect the payoff.
-5. **SEO order:** title, then description (the first 2 lines plus chapters), then an accurate transcript (upload your own SRT from the script), then playlists by celebrity type, then a pinned comment. Tags are low value **[OFFICIAL]**.
+5. **Release materials.** Review the title, cover, opening description, chapter times, accurate captions, credits and a pinned question against the finished film.
 6. **Tracking:** use YouTube Analytics API (OAuth) for retention, revenue and traffic. Use the Reporting API `channel_reach_basic_a1` for impressions and CTR (the only API route to CTR). Use Data API v3 for public counts. "Viewed vs swiped" is **Studio-only**, so paste it in by hand or scrape it.
 7. **Weekly scorecard plus learning loop:** score each video against the channel's rolling median at the same age (lift = video / baseline). Tag every video with its creative variables. Promote a variable to "default" only after 3 or more videos with lift of at least 1.15.
-8. **Pre-publish gate:** 12 automatic checks; any red blocks the upload. **Post-publish gate:** 48h, 7d and 28d checks against channel baseline.
+8. **Review.** Apply the checks in section 6 by eye and ear alongside technical measurements. For an authorized release, compare performance at 48 hours, 7 days and 28 days.
 
 ---
 
@@ -36,11 +38,11 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 - Search ranks partly on how well the **title, description and video content** match the query **[OFFICIAL]**.
 - **Tags play a "minimal role"** except for misspellings. Title, thumbnail and description matter more **[OFFICIAL]**. https://support.google.com/youtube/answer/146402
 - **Chapters:** add manual timestamps. They override auto-chapters and can surface as "key moments" in Google search **[BENCH]**.
-- **Captions:** upload the script-derived SRT (the exact words, so celebrity and exercise names are spelled correctly). This fixes the transcript YouTube indexes. It is cheap and has no downside.
+- Prepare an English SRT against the final mix, including both narration and authentic interviews. Verify names, timing and readability.
 - **Playlists:** group by celebrity type ("Marvel Actors", "Athletes", "Musicians") and by intent ("What X Eats in a Day"). Playlists add a session and Suggested surface.
 - **Pinned comment:** link the source list plus a question that invites replies ("Which routine should we break down next?").
 
-**Search-friendly title pattern:** `[Celebrity] [Workout/Diet] [specific hook]`, for example "Henry Cavill's Superman Workout: The 4-Phase Plan That Added 20 lb". Put the celebrity name in the first 40 characters, because titles get truncated on mobile.
+**Documentary title.** Name the person and the cost, obstacle or decision at the center of the film. The Rocky title was “The Price Sylvester Stallone Paid to Become Rocky.” Keep the promise specific and check the mobile preview.
 
 ---
 
@@ -56,7 +58,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 
 ### 2.2 Mid-rolls
 - Mid-rolls are available on monetized videos of **8 minutes or more**. Auto placement is the default and picks "natural breaks". YouTube says auto breaks are "2x less interruptive" than manual ones. Since 2025 you can run **manual and auto together**, and Studio flags "interruptive" manual slots **[OFFICIAL]**. https://support.google.com/youtube/answer/6175006 · https://blog.youtube/creator-and-artist-stories/mid-roll-ads-updates-explained/
-- For a Jordan-length film, start with one candidate break after a complete thought, such as the transition to game-day lifting at 04:41. Compare retention around it and RPM with similar releases. Skip an interruption that weakens the story.
+- On an eligible long-form film, review completed chapter turns for possible breaks. Rocky resolves the rematch before the next film begins around 09:03. Avoid splitting testimony, interrupting a quiet moment or breaking the return to the stairs. Compare retention and RPM at similar ages. No placement quota.
 
 ### 2.3 RPM drivers (fitness, health and celebrity)
 - Published RPM ranges for health and fitness conflict: about **$2-5** (vidIQ), a $1.23 median for "Health & Sport" (AIR, 300 channels, 2026), and $8-15 in some lists **[BENCH, low agreement]**. https://vidiq.com/blog/post/youtube-rpm · https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels
@@ -69,12 +71,12 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 
 ### 2.4 Inauthentic-content and reused-content risk (the critical section)
 - On **15 July 2025** YouTube renamed "repetitious content" to **"inauthentic content"** and said it covers "mass-produced and repetitious" content. YouTube called it a minor update to an existing rule, with enforcement increasing; channels that persist can be **removed from YPP**. https://techcrunch.com/2025/07/09/youtube-prepares-crackdown-on-mass-produced-and-repetitive-videos-as-concern-over-ai-slop-grows · https://www.searchenginejournal.com/youtube-monetization-update-spam-not-reaction-channels/550755/
-- **Our risk profile:** high. We have TTS narration, a templated structure, a repeated thumbnail style, celebrity footage we did not shoot, and 3 videos a week.
-- **Synthetic voice:** Kokoro is a generic, non-cloned voice, so it needs **no disclosure**. Cloning a real person's voice, or realistic fake scenes of a celebrity, **does need disclosure** **[OFFICIAL]**. https://support.google.com/youtube/answer/14328491 Rule: never generate realistic celebrity likeness or voice.
+- **Review each film.** Check original analysis, the context and rights for each excerpt, embedded audio and any repeated material.
+- **Synthetic voice.** Document the stock ElevenLabs Brian narration separately from original interview audio. Never imitate the subject. Check [current YouTube disclosure guidance](https://support.google.com/youtube/answer/14328491) against the actual edit before release.
 - **Make originality visible (each item is a pre-publish eval in §6):**
   1. **An original thesis per video** (for example "Why Cavill's cut failed the first time"), not just a recap.
   2. **A claim ledger.** Every factual claim links to a source (interview, trainer quote, article). Show citations on screen.
-  3. **Original analysis assets:** macro breakdown charts, a weekly split table, cost-of-diet math, a "can a normal person do this" scaled version. These are HyperFrames/Remotion graphics we create.
+  3. **Show the viewer something they can verify.** Compare rehearsals with the finished performance or a claim with a dated record. Use a diagram only when it clarifies the evidence.
   4. **Contextual archive.** Keep distinct, necessary excerpts with rights records and substantive commentary. No duration or percentage guarantees eligibility.
   5. **Vary the story.** Let the strongest evidence shape each episode.
   6. **Human editor fingerprint.** The editor chooses pacing and the B-roll story and adds at least 1 original segment.
@@ -126,7 +128,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
   2. FFmpeg cuts at those script timestamps.
   3. For footage segments, run the MediaPipe face track plus a smoothed crop (borrow from openshorts or AI-Youtube-Shorts-Generator).
   4. For our graphics, **re-render them natively at 1080×1920** in HyperFrames/Remotion rather than cropping 16:9.
-  5. Add a new 1 s hook card and a Kokoro VO re-cut.
+  5. Open on a real moment. Keep the original interview sound and use the approved narrator only if context is missing.
   6. Use autoclip or openshorts as the fallback or idea generator. YouTube Studio's own "Clips and Shorts" tool also exists. https://support.google.com/youtube/answer/15824265
 
 ---
@@ -134,7 +136,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 ## 4. Thumbnails, titles and Test & Compare
 
 - **What works [BENCH/GUESS]:**
-  - 1 celebrity face with strong emotion, plus 1 contrasting object (plate of food, dumbbell, before/after split), plus 0-3 words that do not repeat the title.
+  - One recognizable face, a meaningful visual contrast and up to three words that complement the title. Rocky used “AT WHAT COST?”
   - High contrast, readable at phone size.
   - A consistent channel look, so returning viewers recognize it.
   - Titles: specificity beats hype (numbers, timeframes, named plan).
@@ -143,9 +145,9 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
   - Runs up to 2 weeks. The **winner is chosen on watch-time share** (watch time per impression), not CTR. If there is no winner, variant 1 stays.
   - Titles were added July-Dec 2025. https://www.tubefilter.com/2025/07/16/youtube-feature-test-and-compare-titles-thumbnails/
   - Not available for Shorts.
-- **Weekly experiment protocol:**
-  1. **One hypothesis per week, the same variable across all 3 uploads**, for example "face-close-up vs before/after split". Do not mix variables.
-  2. Variant A = control (current house style), B = challenger, C = a wild card.
+- **Optional experiment protocol when commissioned and authorized**
+  1. Deliver the strongest single cover by default. For an experiment, choose one hypothesis such as a close-up versus a wider view.
+  2. Compare the original with one or two variants. Hold unrelated variables steady.
   3. Log the test result ("Winner", "Performed same" or "Inconclusive") plus the watch-time share in the experiment table.
   4. Promote a style to house default after it wins **2 of 3** tests. Retire a style after it loses 3.
   5. Run title tests in alternate weeks (title-only test) so effects don't confound.
@@ -206,18 +208,18 @@ Setup: create Reporting API jobs for `channel_reach_basic_a1` on day 1, because 
 
 ## 6. Evals
 
-### 6.1 Pre-publish (automatic; any red blocks the upload)
+### 6.1 Editorial and technical checks before release
 | # | Check | Method | Pass |
 |---|---|---|---|
-| 1 | **Hook strength** | LLM judge (3 runs, take the median) scores the first 30 s script on curiosity gap, specificity, payoff promise and "no throat-clearing", each 1-5 | ≥ 16/20; delivery of the title promise by 60 s |
-| 2 | **Fact sourcing** | Claim extractor → every numeric or biographical claim needs a ledger URL; LLM verifies the source supports the claim | 100% sourced; 0 contradictions |
-| 3 | **Original contribution** | Review the question, original analysis, diagrams, source windows and permissions | Distinct story, no repeated windows, usage reviewed |
-| 4 | **Length** | Measure runtime and review pacing | Natural finish, typically 8–10 min for a Jordan-style film. No hard runtime gate |
+| 1 | **Opening** | Watch the first minute with sound | A visible detail, a credible witness when available, real stakes and a question to pay off |
+| 2 | **Fact sourcing** | Compare the claim ledger to original evidence | Check timecodes, attribution and uncertainty. Explain conflicts between witnesses |
+| 3 | **Original contribution** | Check analysis, source windows, permissions and the final payoff | Every reuse has a documented purpose, such as the changed meaning of the stairs |
+| 4 | **Length** | Check pacing against the 23:57 Rocky reference | Aim for 22–27 minutes when supported. Cut filler and preserve the ending |
 | 5 | **Loudness** | `ffmpeg -af ebur128` / loudnorm | −14 LUFS ±1, true peak ≤ −1.5 dBTP **[BENCH, community standard]** https://productionadvice.co.uk/youtube-loudness/ |
 | 6 | **Audio QA** | Listen and compare speech with captions | Verify names and boundaries, allow deliberate silence |
 | 7 | **Title rubric** | celebrity name in the first 40 characters; ≤ 70 characters; specific number or noun; matches the content; no ALL CAPS; LLM "does the video deliver this?" | all pass |
-| 8 | **Thumbnail rubric** | Review three truthful variants at phone size | Clear, legible and faithful to the film |
-| 9 | **SEO pack** | description first 150 characters contain celebrity plus topic; ≥ 5 chapters starting 00:00, each ≥ 10 s; SRT uploaded; playlist assigned; pinned comment drafted; ≤ 15 tags | all present |
+| 8 | **Thumbnail rubric** | Review the finished cover and any requested variants at phone size | Clear, legible and faithful to the film |
+| 9 | **Upload materials** | Review opening description, timed chapters, credits, sources, accurate SRT and pinned question | Local package ready. Verify live settings only within authorized scope |
 | 10 | **Ad suitability** | LLM scan of script and visuals for advertiser-unfriendly terms or imagery (drugs/PEDs framing, profanity, gore) | 0 high-risk in first 30 s; flag for editor review |
 | 11 | **Mid-roll plan** | If eligible, identify a natural break or skip placement | No quota |
 | 12 | **Disclosure** | any realistic synthetic depiction of a real person? | none, or the disclosure box is ticked |
