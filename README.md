@@ -4,6 +4,8 @@
 
 Open with a puzzle the viewer can see. Phelps won when he couldn’t see the wall and lost when he could. Build a roughly 20-minute story with ElevenLabs Brian, firsthand voices and a score that rises between lines, drops away at the turning point and returns with a different feeling. Let the evidence set the length. Deliver the finished MP4, upload kit and editable project. Older projects and scripts below are implementation references.
 
+**Before release**, follow the [copyright review](playbook/COPYRIGHT_REVIEW.md). Check the authorized private upload, replace any affected shots or audio and verify the revised film in Studio before Unlisted delivery.
+
 The legacy runner’s Titan voice, fallback speech and generic footage belong to older builds. The cinematic mix requires an editorial pass after assembly. Use the production brief to direct the new cut. See the [new episode prompt](GOAL.md).
 
 ## Legacy runner features

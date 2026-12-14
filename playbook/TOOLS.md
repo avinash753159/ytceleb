@@ -25,7 +25,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 - Real footage and real photos only.
 - ElevenLabs Brian narration with genuine interview audio.
 - Verified bites.
-- Licensed or claim-safe audio.
+- Original or licensed audio with documented permissions, including music inside interviews.
 
 ---
 
@@ -497,7 +497,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 
 ### ace-step/ACE-Step-1.5: OPTIONAL, owner decision
 - **Checked:** 15,060 stars, MIT.
-- **Good for:** local music generation, a claim-proof bed in the spirit of `score.py`.
+- **Good for:** local music generation in the spirit of `score.py`. Check commercial rights and review the finished mix in Studio.
 - Verify authorization and rights for any music source before use.
 
 ### facebookresearch/audiocraft (MusicGen): NOT RECOMMENDED
@@ -698,10 +698,12 @@ None of these fits a headless Windows agent pipeline.
 
 ## 19. YouTube upload, captions, metadata, analytics
 
+Use the [copyright review](COPYRIGHT_REVIEW.md). Verify the uploader supports Private before starting a review. Inspect the actual Studio results and restrictions separately from API processing status.
+
 ### googleapis/google-api-python-client: ADD NOW
 - **Checked:** 8,975 stars, Apache-2.0, last push 2026-11-17.
 - **Good for:**
-  - Data API v3: `videos.insert` (unlisted upload), `thumbnails.set`, `captions.insert` (SRT), and `videos.update` (title, description with CC-BY credits, tags, chapters).
+  - Data API v3: `videos.insert` (private review upload), `thumbnails.set`, `captions.insert` (SRT), and `videos.update` (title, description with CC-BY credits, tags, chapters).
   - YouTube Analytics API v2 `reports.query` for a weekly table: views, average view duration, retention, CTR, and subscribers per video, written to a Sheet.
 - **Use it when:** you upload, and for the weekly analytics job. Keep weekly tracking as an on-demand run, because the fleet's token freeze bans scheduled digests until it is lifted.
 - **Install:**
@@ -738,7 +740,7 @@ None of these fits a headless Windows agent pipeline.
 6. **Transitions.** Practice the motivated sound and picture cuts in [Editing craft](EDITING_CRAFT.md#picture-and-transitions).
 7. **Optional Shorts.** Select a complete moment from the long-form edit and adapt framing and captions.
 8. **DeepFilterNet** on noisy bites.
-9. **google-api-python-client** for unlisted upload, the SRT caption track, metadata, and the on-demand weekly Analytics report.
+9. **google-api-python-client** for authorized private upload, the SRT caption track, metadata, and the on-demand weekly Analytics report.
 10. **beat_this.** Downbeat-snapped cuts in training montages and chapter hits.
 11. **rembg.** Cleaner thumbnail cut-outs from real photos.
 

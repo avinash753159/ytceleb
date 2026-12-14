@@ -13,6 +13,7 @@ The editor kit and ytceleb share this workflow. Start with the [production brief
 | Script | Does each scene advance the question? | Scene order, original analysis and an ending that recalls the opening |
 | Produce | Does each picture show the right person, action and time? | Narration takes, interview windows, cue sheet and edit list |
 | Review | Can a viewer follow the argument and hear every word? | Preview, technical report, contact sheets, complete playback and listening notes |
+| Copyright review | What did Studio flag on this revision? | [Private upload, repairs and recheck](COPYRIGHT_REVIEW.md) with evidence for each range and a separate earnings check |
 | Deliver | Can the owner upload and another editor revise the film? | Master, upload kit and tested portable files |
 | Learn | What held attention and what earned revenue? | Authorized Studio metrics and one measurable next test |
 
@@ -33,7 +34,7 @@ Treat the November channel snapshot as historical. Recheck current demand, recen
 
 ### 4a. Before publication
 
-Use the [two review passes](EDITING_CRAFT.md#two-review-passes). Block publication on unsupported claims, unresolved rights or missing playback sign-off. Report a local render separately from release approval. Check story clarity, timing, original analysis and readability. A shorter film, authentic SD material or a complete interview thought can be appropriate.
+Use the [two review passes](EDITING_CRAFT.md#two-review-passes). Use the [copyright review](COPYRIGHT_REVIEW.md) and keep the [claim history](CLAIM_HISTORY_TEMPLATE.csv) private. Block publication on unsupported claims, unresolved rights or missing playback sign-off. Report a local render separately from release approval. Check story clarity, timing, original analysis and readability. A shorter film, authentic SD material or a complete interview thought can be appropriate.
 
 ### 4b. Post-publish (from analytics at 48h, 7d, 28d)
 

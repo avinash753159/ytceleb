@@ -223,6 +223,7 @@ Setup: create Reporting API jobs for `channel_reach_basic_a1` on day 1, because 
 | 10 | **Ad suitability** | LLM scan of script and visuals for advertiser-unfriendly terms or imagery (drugs/PEDs framing, profanity, gore) | 0 high-risk in first 30 s; flag for editor review |
 | 11 | **Mid-roll plan** | If eligible, identify a natural break or skip placement | No quota |
 | 12 | **Disclosure** | any realistic synthetic depiction of a real person? | none, or the disclosure box is ticked |
+| 13 | **[Copyright and earnings](COPYRIGHT_REVIEW.md)** | Match the exact master to the private Studio review. Recheck all replaced ranges, new claims, territories, revenue and product tagging. | Record the actual result and exceptions. Hold for unresolved issues or pending checks. |
 | S | **Shorts extras** | payoff visual in frame 0; text in the first 1 s; captions within the safe zone; loop point; Related-video set; no licensed music | all pass |
 
 ### 6.2 Post-publish (from analytics, vs targets)
