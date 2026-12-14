@@ -1,10 +1,10 @@
 # Celeb Workout | Production playbook
 
-The editor kit and ytceleb share this workflow. Start with the [production brief](../FINAL_ASSEMBLY_PROMPT.md) and [Rocky film breakdown](EDITING_CRAFT.md). Keep their copies identical in both repositories.
+The editor kit and ytceleb share this workflow. Start with the [production brief](../FINAL_ASSEMBLY_PROMPT.md) and [Phelps film breakdown](EDITING_CRAFT.md). Keep their copies identical in both repositories.
 
 ## 1. From idea to delivery
 
-**The Price Sylvester Stallone Paid to Become Rocky** runs 23:57. Plan 22–27 minutes when earned. Build the sequence around verified interview moments, then add ElevenLabs Brian where the viewer needs an explanation. Review the first voice, the first training detail and the final visual callback together.
+**Michael Phelps — The Last Stroke (Cinematic Mix)** runs 19:33. Plan around 20 minutes when earned. Build from timecoded interviews. Write original Brian narration that helps the viewer see a decision. Mark where a score swell carries a reaction, where only the recorded sound should remain and how the final image answers the opening.
 
 | Stage | Decision | Evidence to keep |
 |---|---|---|
@@ -24,9 +24,9 @@ Treat the November channel snapshot as historical. Recheck current demand, recen
 
 ## 3. Upload kit
 
-- Lead with the conflict and the name. Rocky used “The Price Sylvester Stallone Paid to Become Rocky.” Test a single variable against a comparable alternative.
+- Lead with the person and the contradiction. For example, “Michael Phelps Won With Flooded Goggles. Then He Lost by 0.05 Seconds.” Test one change against a comparable alternative.
 - Give the first two description lines a specific question and the evidence viewers will see. Include accurate chapters from 00:00, primary sources, music credits, disclosure where applicable and a question connected to a scene.
-- Deliver one finished cover and check it at 168×94. Add variants for a requested test. Use an actual face, meaningful object or documented moment. Before/after imagery requires evidence for both images. Rocky paired a monochrome close-up with a raised-glove silhouette and “AT WHAT COST?” on red. Pick a new visual question for each episode. Measure results before drawing performance conclusions.
+- Deliver one finished cover and check it at 168×94. Add variants for a requested test. Use an actual face, meaningful object or documented moment. Before/after imagery requires evidence for both images. The Phelps cover pairs his face with the race image and “HE COULDN’T SEE”. Pick a new visual question for each episode. Measure results before drawing performance conclusions.
 - Provide an English SRT and one related episode for the end screen. Review [growth guidance](GROWTH_SHORTS_EVALS.md) for eligible ad opportunities and optional Shorts. Never pad a film for a break.
 
 ## 4. Evals

@@ -1,6 +1,6 @@
 # Celeb Workout | Growth, Shorts and evaluation
 
-For new long-form episodes, use the [Rocky brief](../FINAL_ASSEMBLY_PROMPT.md). Compare similar runtimes and release ages. Treat dated research and experiment ideas below as context. Verify current platform requirements before release.
+For new long-form episodes, use the [Phelps brief](../FINAL_ASSEMBLY_PROMPT.md). Compare similar runtimes and release ages. Treat dated research and experiment ideas below as context. Verify current platform requirements before release.
 
 Use the [current brief](../FINAL_ASSEMBLY_PROMPT.md) for production decisions. Use these growth ideas as tests after authorization. Refresh time-sensitive platform details before acting.
 Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Google documentation · **[BENCH]** = a published third-party benchmark · **[GUESS]** = my estimate, to be replaced by the channel's own baseline after about 6 weeks.
@@ -42,7 +42,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 - **Playlists:** group by celebrity type ("Marvel Actors", "Athletes", "Musicians") and by intent ("What X Eats in a Day"). Playlists add a session and Suggested surface.
 - **Pinned comment:** link the source list plus a question that invites replies ("Which routine should we break down next?").
 
-**Documentary title.** Name the person and the cost, obstacle or decision at the center of the film. The Rocky title was “The Price Sylvester Stallone Paid to Become Rocky.” Keep the promise specific and check the mobile preview.
+**Documentary title.** Name the person and the cost, obstacle or decision at the center of the film. The Phelps angle pairs the flooded-goggles win with the later loss by 0.05 seconds. Keep the promise specific and check the mobile preview.
 
 ---
 
@@ -58,7 +58,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 
 ### 2.2 Mid-rolls
 - Mid-rolls are available on monetized videos of **8 minutes or more**. Auto placement is the default and picks "natural breaks". YouTube says auto breaks are "2x less interruptive" than manual ones. Since 2025 you can run **manual and auto together**, and Studio flags "interruptive" manual slots **[OFFICIAL]**. https://support.google.com/youtube/answer/6175006 · https://blog.youtube/creator-and-artist-stories/mid-roll-ads-updates-explained/
-- On an eligible long-form film, review completed chapter turns for possible breaks. Rocky resolves the rematch before the next film begins around 09:03. Avoid splitting testimony, interrupting a quiet moment or breaking the return to the stairs. Compare retention and RPM at similar ages. No placement quota.
+- On an eligible long-form film, review completed chapter turns for possible breaks. In Phelps, review the turn from training to race preparation at 08:32. Protect the London call, the quiet reflection that follows and the family ending. Compare retention and RPM at similar ages. No placement quota.
 
 ### 2.3 RPM drivers (fitness, health and celebrity)
 - Published RPM ranges for health and fitness conflict: about **$2-5** (vidIQ), a $1.23 median for "Health & Sport" (AIR, 300 channels, 2026), and $8-15 in some lists **[BENCH, low agreement]**. https://vidiq.com/blog/post/youtube-rpm · https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels
@@ -136,7 +136,7 @@ Researched 2026-11-21. Labels used throughout: **[OFFICIAL]** = YouTube or Googl
 ## 4. Thumbnails, titles and Test & Compare
 
 - **What works [BENCH/GUESS]:**
-  - One recognizable face, a meaningful visual contrast and up to three words that complement the title. Rocky used “AT WHAT COST?”
+  - One recognizable face, a meaningful visual contrast and up to three words that complement the title. Phelps used “HE COULDN’T SEE” as the main line.
   - High contrast, readable at phone size.
   - A consistent channel look, so returning viewers recognize it.
   - Titles: specificity beats hype (numbers, timeframes, named plan).
@@ -213,10 +213,10 @@ Setup: create Reporting API jobs for `channel_reach_basic_a1` on day 1, because 
 |---|---|---|---|
 | 1 | **Opening** | Watch the first minute with sound | A visible detail, a credible witness when available, real stakes and a question to pay off |
 | 2 | **Fact sourcing** | Compare the claim ledger to original evidence | Check timecodes, attribution and uncertainty. Explain conflicts between witnesses |
-| 3 | **Original contribution** | Check analysis, source windows, permissions and the final payoff | Every reuse has a documented purpose, such as the changed meaning of the stairs |
-| 4 | **Length** | Check pacing against the 23:57 Rocky reference | Aim for 22–27 minutes when supported. Cut filler and preserve the ending |
-| 5 | **Loudness** | `ffmpeg -af ebur128` / loudnorm | −14 LUFS ±1, true peak ≤ −1.5 dBTP **[BENCH, community standard]** https://productionadvice.co.uk/youtube-loudness/ |
-| 6 | **Audio QA** | Listen and compare speech with captions | Verify names and boundaries, allow deliberate silence |
+| 3 | **Original contribution** | Check analysis, source windows, permissions and the final payoff | Every reuse has a documented purpose, such as the contrast between two finishes at the wall |
+| 4 | **Length** | Compare pacing with the 19:33 Phelps cinematic mix | Let the evidence set the length. Remove repetition and preserve the payoff |
+| 5 | **Loudness** | Measure the encoded master with FFmpeg ebur128 or loudnorm | Aim near −15 LUFS integrated and keep true peak at or below −1.5 dBTP |
+| 6 | **Audio QA** | Compare the MP4 with all four stems at the opening, a swell, a dropout and the last line | Clear narration and genuine interviews, audible musical changes, intentional gaps, intelligible words on small speakers |
 | 7 | **Title rubric** | celebrity name in the first 40 characters; ≤ 70 characters; specific number or noun; matches the content; no ALL CAPS; LLM "does the video deliver this?" | all pass |
 | 8 | **Thumbnail rubric** | Review the finished cover and any requested variants at phone size | Clear, legible and faithful to the film |
 | 9 | **Upload materials** | Review opening description, timed chapters, credits, sources, accurate SRT and pinned question | Local package ready. Verify live settings only within authorized scope |

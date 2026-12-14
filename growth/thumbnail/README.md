@@ -1,6 +1,6 @@
 # Documentary thumbnails
 
-Use [the current brief](../../FINAL_ASSEMBLY_PROMPT.md) and [Rocky playbook](../../playbook/README.md#3-upload-kit). Deliver one finished 1280×720 cover. Start with a genuine expression and a second detail that explains the stakes. Rocky paired a black-and-white face and a glove silhouette with “AT WHAT COST?” in cream against red. Preserve sources and rights records. Check the result at 168×94 alongside the title. Change the composition and wording to suit the actual story.
+Use [the current brief](../../FINAL_ASSEMBLY_PROMPT.md) and [Phelps playbook](../../playbook/README.md#3-upload-kit). Deliver one finished 1280×720 cover. Start with a genuine expression and a second detail that explains the stakes. The Phelps cover pairs a portrait and the pool with “HE COULDN’T SEE” in cream on a dark field. The title supplies the surprising result. Let the next subject suggest a different image. Preserve sources and rights records. Check the result at 168×94 alongside the title. Change the composition and wording to suit the actual story.
 
 ## Legacy thumbnail utility
 

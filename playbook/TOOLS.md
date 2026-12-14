@@ -1,13 +1,13 @@
 # Celeb Workout | Tool guide
 
-**For new documentaries** follow the [Rocky production brief](../FINAL_ASSEMBLY_PROMPT.md) and [voice and sound settings](EDITING_CRAFT.md#voice-and-sound). Choose tools by the task. The earlier code inventory and package rankings below are historical. Check upstream documentation, availability, costs and licenses for the current job.
+**For new documentaries** follow the [Phelps production brief](../FINAL_ASSEMBLY_PROMPT.md) and [voice and sound settings](EDITING_CRAFT.md#voice-and-sound). Choose tools by the task. The earlier code inventory and package rankings below are historical. Check upstream documentation, availability, costs and licenses for the current job.
 
-| Job | Starting point for a Rocky-style film |
+| Job | Starting point for a narrated documentary |
 |---|---|
 | Research and selects | Authorized originals, timecoded interview transcripts, contact sheets and a source ledger. Inspect the exact picture and sound. |
 | Narration | ElevenLabs stock Brian, one take per thought. Keep real voices distinct. Cache alignments locally for timing and captions. |
 | Picture | A single frame timeline, FFmpeg for conform and compositing, typography over footage. Use a specialist graphics tool only when the idea needs it. |
-| Sound | Separate narration, interviews, licensed score and effects. Mark cue in/out, emotional purpose, ducking and silence. Check the encoded MP4. |
+| Sound | Keep narration, interviews, licensed music and effects separate. Automate the score around speech, movement and intentional gaps. Check a swell and a dropout against the stems in the encoded MP4. |
 | Delivery | English SRT, release materials, editable Premiere XML and four stems. Check source paths and run a full decode, black-frame and freeze scan, loudness measurement and listening review. |
 
 ## Earlier pipeline inventory
@@ -39,7 +39,7 @@ Checked 2026-11-21. Star counts, last push, and license come from `gh api repos/
 | faster-whisper | 7 imports, including `src_transcribe.py` and `transcript.py`. VAD is on, which uses Silero VAD through faster-whisper. |
 | kokoro-onnx | `jordan_v1/voice.py`. This is the only `kokoro_onnx` import. |
 | Chatterbox Turbo/Nano | Earlier experiment in `jordan_v1_hyperframes/build_audio.py`. |
-| ElevenLabs | Use stock Brian and the [Rocky audition settings](EDITING_CRAFT.md#voice-and-sound). Older scripts may select other voices or fallbacks. Verify the rendered take. |
+| ElevenLabs | Use stock Brian and the [voice direction](EDITING_CRAFT.md#voice-and-sound). Older scripts may select other voices or fallbacks. Verify the rendered take. |
 | edge-tts | `jordan_v1/voice.py`. Rejected by the owner. |
 | HyperFrames | Optional graphics examples in `jordan_v1_hyperframes/`. |
 | FFmpeg | Everywhere. Filters in use: `loudnorm` (26 calls), `afade` (31), `zoompan` (15), `highpass` (9), `vidstabdetect`/`vidstabtransform` (stabilise.py), `acrossfade` (3). There is no `xfade`, so no picture transitions exist today. |
